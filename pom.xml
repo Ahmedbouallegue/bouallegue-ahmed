@@ -16,8 +16,9 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.source>21</maven.compiler.source>
     <maven.compiler.target>21</maven.compiler.target>
+    <sonar.host.url>http://192.168.33.10:9000</sonar.host.url>
+    <sonar.projectKey>devops-project</sonar.projectKey>
   </properties>
-
   <dependencies>
     <dependency>
       <groupId>junit</groupId>
