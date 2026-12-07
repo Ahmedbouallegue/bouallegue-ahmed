@@ -27,6 +27,16 @@ pipeline {
             }
         }
 
+        stage('SonarQube') {
+            steps {
+                dir('backend') {
+                    withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+                        sh 'mvn sonar:sonar -Dsonar.token=$SONAR_TOKEN'
+                    }
+                }
+            }
+        }
+
         stage('Package') {
             steps {
                 dir('backend') {
