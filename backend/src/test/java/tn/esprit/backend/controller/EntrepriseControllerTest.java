@@ -5,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tn.esprit.backend.dto.EntrepriseRequest;
 import tn.esprit.backend.entity.Entreprise;
 import tn.esprit.backend.service.IEntrepriseService;
 
@@ -26,14 +27,19 @@ class EntrepriseControllerTest {
 
     @Test
     void addEntreprise() {
-        when(entrepriseService.addEntreprise(entreprise)).thenReturn(entreprise);
-        assertSame(entreprise, controller.addEntreprise(entreprise));
+        when(entrepriseService.addEntreprise(any())).thenAnswer(inv -> inv.getArgument(0));
+        Entreprise result = controller.addEntreprise(new EntrepriseRequest(null, "Esprit", "Tunis"));
+        assertNull(result.getId());
+        assertEquals("Esprit", result.getNom());
+        assertEquals("Tunis", result.getAdresse());
     }
 
     @Test
     void updateEntreprise() {
-        when(entrepriseService.updateEntreprise(entreprise)).thenReturn(entreprise);
-        assertSame(entreprise, controller.updateEntreprise(entreprise));
+        when(entrepriseService.updateEntreprise(any())).thenAnswer(inv -> inv.getArgument(0));
+        Entreprise result = controller.updateEntreprise(new EntrepriseRequest(1L, "Esprit", "Ariana"));
+        assertEquals(1L, result.getId());
+        assertEquals("Ariana", result.getAdresse());
     }
 
     @Test

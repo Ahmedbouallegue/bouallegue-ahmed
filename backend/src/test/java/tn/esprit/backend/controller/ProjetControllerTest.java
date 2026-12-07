@@ -5,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tn.esprit.backend.dto.ProjetRequest;
 import tn.esprit.backend.entity.Projet;
 import tn.esprit.backend.service.IProjetService;
 
@@ -26,14 +27,18 @@ class ProjetControllerTest {
 
     @Test
     void addProjet() {
-        when(projetService.addProjet(projet)).thenReturn(projet);
-        assertSame(projet, controller.addProjet(projet));
+        when(projetService.addProjet(any())).thenAnswer(inv -> inv.getArgument(0));
+        Projet result = controller.addProjet(new ProjetRequest(null, "DevOps"));
+        assertNull(result.getId());
+        assertEquals("DevOps", result.getSujet());
     }
 
     @Test
     void updateProjet() {
-        when(projetService.updateProjet(projet)).thenReturn(projet);
-        assertSame(projet, controller.updateProjet(projet));
+        when(projetService.updateProjet(any())).thenAnswer(inv -> inv.getArgument(0));
+        Projet result = controller.updateProjet(new ProjetRequest(1L, "CI/CD"));
+        assertEquals(1L, result.getId());
+        assertEquals("CI/CD", result.getSujet());
     }
 
     @Test

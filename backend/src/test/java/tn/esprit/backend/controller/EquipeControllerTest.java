@@ -5,6 +5,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tn.esprit.backend.dto.EquipeRequest;
+import tn.esprit.backend.dto.IdRef;
 import tn.esprit.backend.entity.Equipe;
 import tn.esprit.backend.service.IEquipeService;
 
@@ -25,15 +27,22 @@ class EquipeControllerTest {
     private final Equipe equipe = Equipe.builder().id(1L).nom("Alpha").build();
 
     @Test
-    void addEquipe() {
-        when(equipeService.addEquipe(equipe)).thenReturn(equipe);
-        assertSame(equipe, controller.addEquipe(equipe));
+    void addEquipeWithEntreprise() {
+        when(equipeService.addEquipe(any())).thenAnswer(inv -> inv.getArgument(0));
+        Equipe result = controller.addEquipe(new EquipeRequest(null, "Alpha", "Java", new IdRef(5L)));
+        assertNull(result.getId());
+        assertEquals("Alpha", result.getNom());
+        assertEquals("Java", result.getSpecialite());
+        assertEquals(5L, result.getEntreprise().getId());
     }
 
     @Test
-    void updateEquipe() {
-        when(equipeService.updateEquipe(equipe)).thenReturn(equipe);
-        assertSame(equipe, controller.updateEquipe(equipe));
+    void updateEquipeWithoutEntreprise() {
+        when(equipeService.updateEquipe(any())).thenAnswer(inv -> inv.getArgument(0));
+        Equipe result = controller.updateEquipe(new EquipeRequest(1L, "Alpha", "Angular", null));
+        assertEquals(1L, result.getId());
+        assertEquals("Angular", result.getSpecialite());
+        assertNull(result.getEntreprise());
     }
 
     @Test
